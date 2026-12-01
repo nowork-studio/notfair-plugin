@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "NotFair",
     "shortDescription": "Ads, analytics, SEO, and GEO",
-    "longDescription": "Connect once to operate Google, Meta, X, LinkedIn, Reddit, and TikTok Ads, WordPress, GoHighLevel, analyze GA4 and Search Console, and use open-source SEO and GEO workflows.",
+    "longDescription": "Connect once to operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads, Google Business Profile, WordPress, GoHighLevel, analyze GA4 and Search Console, and use open-source SEO and GEO workflows.",
     "developerName": "NotFair",
     "category": "Productivity",
     "capabilities": [

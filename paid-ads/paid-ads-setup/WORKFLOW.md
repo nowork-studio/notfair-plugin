@@ -1,6 +1,6 @@
 ---
 name: paid-ads-setup
-description: Connect NotFair paid-ad accounts and establish reusable campaign context. Use when setting up paid media in a new workspace, connecting Google, Meta, X, LinkedIn, Reddit, or TikTok Ads, refreshing brand context, or preparing an agent to work on ads safely.
+description: Connect NotFair paid-ad accounts and establish reusable campaign context. Use when setting up paid media in a new workspace, connecting Google, Meta, X, LinkedIn, Reddit, TikTok, or ChatGPT Ads, refreshing brand context, or preparing an agent to work on ads safely.
 ---
 
 # Paid Ads Setup
@@ -15,7 +15,7 @@ Read `../shared/operating-contract.md`. Do not alter campaigns during setup.
 
 1. Follow [`../../docs/mcp-connection.md`](../../docs/mcp-connection.md). Use its current instructions and capability descriptions to choose tools, and verify the requested platform and account from live data. Do not infer access from another connected platform.
 2. List only accounts actually returned by the connected surface. Let the user select the intended account when more than one is available; never infer it from an account name.
-3. For Amazon and ChatGPT Ads, check the available tools before proposing a connection. If no verified connector exists, request a current export or describe the plan-only boundary.
+3. For ChatGPT Ads, confirm `openai_ads` tools and connect an Advertiser API key at `/manage-ads-accounts/openai-ads` when missing. For Amazon Ads, check the available tools before proposing a connection. If no verified connector exists, request a current export or describe the plan-only boundary.
 
 ## Capture decision-quality context
 

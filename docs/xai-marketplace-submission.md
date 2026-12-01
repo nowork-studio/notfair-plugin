@@ -14,12 +14,12 @@ review; it does not establish approval or availability in any host.
 - Square logo with a background plate:
   https://raw.githubusercontent.com/nowork-studio/notfair-plugin/main/assets/notfair-icon.png
 - Description: Open-source SEO, GEO, and marketing workflows with one OAuth
-  MCP connection for Google, Meta, X, LinkedIn, Reddit, and TikTok Ads, GA4,
-  Search Console, WordPress, and GoHighLevel. Review live performance and
-  prepare changes for user approval.
+  MCP connection for Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads,
+  GA4, Search Console, Google Business Profile, WordPress, and GoHighLevel.
+  Review live performance and prepare changes for user approval.
 
 The repository contains `.cursor-plugin/plugin.json`, the portable root
-`plugin.json`, 45 discoverable skills, and their bundled workflows. The native
+`plugin.json`, 46 discoverable skills, and their bundled workflows. The native
 manifest explicitly loads `.mcp.json`; portable hosts use `mcp.json`. Both
 register the same NotFair endpoint, using the transport label each host expects.
 
@@ -30,7 +30,7 @@ register the same NotFair endpoint, using the transport label each host expects.
    reload Cursor, and confirm its components under **Customize**. An installed
    marketplace copy with the same name takes precedence over a local copy;
    verify which version is loaded before testing.
-2. Confirm 45 skills and one NotFair MCP connection at
+2. Confirm 46 skills and one NotFair MCP connection at
    `https://notfair.co/api/mcp/notfair`. A previously installed copy with multiple
    platform connectors must be refreshed before it can verify this release.
 3. Complete the host's OAuth flow with a NotFair account and select the intended
@@ -42,8 +42,9 @@ register the same NotFair endpoint, using the transport label each host expects.
 
 See [connection guidance](mcp-connection.md), [privacy policy](https://notfair.co/privacy),
 [terms](https://notfair.co/terms), and [support](https://notfair.co/contact).
-Amazon and ChatGPT Ads workflows require supplied exports unless the current
-session exposes a verified connector. They do not imply live account access.
+Amazon Ads workflows require supplied exports unless the current session
+exposes a verified connector. ChatGPT Ads is live after an Advertiser API key
+is connected; without that key, do not imply account or mutation access.
 
 ## Read-only review cases
 

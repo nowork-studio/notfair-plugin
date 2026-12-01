@@ -31,7 +31,7 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 | JSON-LD / structured data (FAQ, Product, HowTo, etc.) | `schema-markup-generator` | `skills/schema-markup-generator/SKILL.md` |
 | Broken-link / 404 / site-health crawl | `broken-link-checker` | `skills/broken-link-checker/SKILL.md` |
 | AI search visibility (GEO / AEO), search crawler access, citation baselines, or brand facts in AI answers | `geo-optimizer` | `skills/geo-optimizer/SKILL.md` |
-| Local pack / Google Business Profile / Maps / NAP / "near me" | `local-seo` | `skills/local-seo/SKILL.md` |
+| Local pack / Maps / NAP / "near me" ranking, citations, or local landing pages | `local-seo` | `skills/local-seo/SKILL.md` |
 | Hreflang, international / multilingual, multi-region targeting | `hreflang-international` | `skills/hreflang-international/SKILL.md` |
 | XML sitemap audit, sitemap errors, crawl-coverage | `sitemap-audit` | `skills/sitemap-audit/SKILL.md` |
 | Image SEO, alt text, Google Images, WebP, image schema | `image-seo` | `skills/image-seo/SKILL.md` |
@@ -59,13 +59,19 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 | Reddit Ads performance, campaigns, ad groups, ads, targeting, audiences, or writes | `paid-ads-reddit` | `skills/paid-ads-reddit/SKILL.md` |
 | TikTok Ads performance, campaigns, creative, targeting, or writes | `paid-ads-tiktok` | `skills/paid-ads-tiktok/SKILL.md` |
 | Amazon Ads plan, ACoS review, ASIN targeting, or export-based review | `paid-ads-amazon` | `skills/paid-ads-amazon/SKILL.md` |
-| ChatGPT Ads experiment plan or verified-export review | `paid-ads-chatgpt` | `skills/paid-ads-chatgpt/SKILL.md` |
+| ChatGPT Ads performance, campaigns, ad groups, ads, targeting, creative, or writes | `paid-ads-chatgpt` | `skills/paid-ads-chatgpt/SKILL.md` |
 
 ## WordPress
 
 | Intent | Skill | Path |
 |---|---|---|
 | Live WordPress content, media, comments, design, settings, plugins, themes, HTML files, or approved site changes through NotFair MCP | `wordpress` | `skills/wordpress/SKILL.md` |
+
+## Google Business Profile
+
+| Intent | Skill | Path |
+|---|---|---|
+| Live Google Business Profile listing, hours, photos, posts, reviews, review replies, performance, or approved listing changes | `google-business-profile` | `skills/google-business-profile/SKILL.md` |
 
 ## CRM
 
@@ -100,10 +106,10 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 
 ## External dependencies
 
-- **Universal NotFair MCP** — `https://notfair.co/api/mcp/notfair`, OAuth. The plugin registers this single connection for Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, Google Search Console, Google Analytics, WordPress, and GoHighLevel. Read [`docs/mcp-connection.md`](docs/mcp-connection.md) before live work. Use the connected server's current instructions and capability descriptions to select tools and verify workspace/platform access; do not prescribe tool names or call sequences in skills.
+- **Universal NotFair MCP** — `https://notfair.co/api/mcp/notfair`, OAuth. The plugin registers this single connection for Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads (`openai_ads`), Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel. Read [`docs/mcp-connection.md`](docs/mcp-connection.md) before live work. Use the connected server's current instructions and capability descriptions to select tools and verify workspace/platform access; do not prescribe tool names or call sequences in skills.
 - **Platform connections** — each live skill still requires its corresponding account or property to be connected inside the selected NotFair workspace. A universal MCP session does not imply that every platform is connected.
 
-Amazon and ChatGPT Ads skills are planning/review workflows unless the current session exposes a verified connector. They do not imply account or mutation access. This plugin contains declarative workflows and a remote OAuth MCP connection; it has no bundled local programs, local CMS credential wizard, or automatic hooks.
+Amazon Ads remains a planning/review workflow unless the current session exposes a verified connector. ChatGPT Ads is live after an Advertiser API key is connected in the selected workspace. This plugin contains declarative workflows and a remote OAuth MCP connection; it has no bundled local programs, local CMS credential wizard, or automatic hooks.
 
 Skills check for missing credentials at startup and walk the user through setup. Do not invent credentials or skip skills silently — surface the gap.
 
