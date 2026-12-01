@@ -8,7 +8,7 @@ only descriptive skill frontmatter.
 ## Package review
 
 - Confirm all host plugin manifests and marketplace versions match.
-- Confirm exactly 45 registered skill entry points, unique names, matching
+- Confirm exactly 46 registered skill entry points, unique names, matching
   workflow frontmatter, and contained relative references.
 - Keep only Markdown, UTF-8 text, JSON, YAML, and permitted images. Do not include
   programs, shebang files, NUL bytes, package-manager configuration, links to files
@@ -23,7 +23,8 @@ only descriptive skill frontmatter.
 
 ## Changed functionality
 
-Connected ads, Search Console, GA4, WordPress, and GoHighLevel workflows remain.
+Connected ads (including ChatGPT Ads), Search Console, GA4, Google Business
+Profile, WordPress, and GoHighLevel workflows remain. Amazon Ads stays plan-only.
 Site/page audits, link reviews, and content planning use available connectors,
 public browser/fetch capabilities, or supplied reports. State actual coverage.
 Direct CMS credentials and Strapi/Contentful/Ghost local integrations, the Gemini

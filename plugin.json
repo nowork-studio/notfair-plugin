@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "notfair",
   "version": "0.27.25",
-  "description": "Operate Google, Meta, X, LinkedIn, Reddit, and TikTok Ads plus GA4, Search Console, GoHighLevel, and WordPress through one OAuth MCP, and run open-source SEO, GEO, and content workflows.",
+  "description": "Operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads plus GA4, Search Console, Google Business Profile, GoHighLevel, and WordPress through one OAuth MCP, and run open-source SEO, GEO, and content workflows.",
   "author": {
     "name": "NotFair",
     "url": "https://notfair.co"
@@ -30,7 +30,7 @@
       "interface": {
         "displayName": "NotFair",
         "shortDescription": "Ads, analytics, SEO, and GEO",
-        "longDescription": "Connect once to operate Google, Meta, X, LinkedIn, Reddit, and TikTok Ads, WordPress, GoHighLevel, analyze GA4 and Search Console, and use open-source SEO and GEO workflows.",
+        "longDescription": "Connect once to operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads, Google Business Profile, WordPress, GoHighLevel, analyze GA4 and Search Console, and use open-source SEO and GEO workflows.",
         "developerName": "NotFair",
         "category": "Productivity",
         "capabilities": [

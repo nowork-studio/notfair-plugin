@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Business Profile"
+  short_description: "Operate connected Google Business Profile listings safely"
+  default_prompt: "Use $google-business-profile to inspect my connected listing and make only the approved change."

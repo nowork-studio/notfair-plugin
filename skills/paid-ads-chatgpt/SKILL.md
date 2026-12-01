@@ -1,6 +1,6 @@
 ---
 name: paid-ads-chatgpt
-description: Plan and review ChatGPT Ads experiments without assuming ad inventory, account access, or platform capabilities. Use for ChatGPT advertising, OpenAI ads, conversational ad concepts, ChatGPT campaign plans, or performance reviews from a verified export.
+description: Audit, diagnose, and safely operate connected ChatGPT Ads (OpenAI Ads) accounts through the NotFair MCP. Use for ChatGPT advertising, OpenAI ads, conversational ads, campaign or ad-group analysis, spend, conversions, targeting, creative, budgets, bids, campaign setup, or approved ChatGPT Ads changes.
 ---
 
 # Canonical NotFair workflow

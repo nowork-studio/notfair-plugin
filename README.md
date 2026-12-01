@@ -6,7 +6,7 @@
 
 **Open-source SEO, GEO, and marketing skills for AI agents.**
 
-The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows they can follow—not another generic prompt collection. Use it to audit a site, investigate a traffic drop, analyze GA4 and Search Console, find wasted ad spend across Google, Meta, X, LinkedIn, Reddit, and TikTok, operate connected WordPress and GoHighLevel accounts, build campaign plans, and make reviewable changes.
+The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows they can follow, not another generic prompt collection. Use it to audit a site, investigate a traffic drop, analyze GA4 and Search Console, find wasted ad spend across Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads, operate connected Google Business Profile, WordPress, and GoHighLevel accounts, build campaign plans, and make reviewable changes.
 
 Each skill has one discoverable `skills/<name>/SKILL.md` entry point. It loads a readable `WORKFLOW.md` in the category folder, with supporting references and declarative eval cases where needed. Inspect it, adapt it, or contribute a better workflow.
 
@@ -23,12 +23,14 @@ Each skill has one discoverable `skills/<name>/SKILL.md` entry point. It loads a
 | **LinkedIn Ads** | Connect B2B media to lead quality, analyze campaign groups and campaigns, and manage targeting, creative, conversions, and leads |
 | **Reddit Ads** | Analyze campaigns, ad groups, and ads, review conversions and audiences, and execute approved Reddit Ads changes |
 | **TikTok Ads** | Analyze connected TikTok advertisers, review delivery and creative performance, and execute approved campaign changes |
+| **ChatGPT Ads** | Analyze connected OpenAI Ads accounts, review campaigns and insights, and execute approved paused creates and mutations |
+| **Google Business Profile** | Read connected listings, reviews, posts, and performance, then make only approved listing changes |
 | **WordPress** | Read and update connected WordPress content, media, comments, design, settings, plugins, and approved site changes |
 | **GoHighLevel** | Read contacts, conversations, opportunities, and calendars, then make only explicitly requested CRM changes |
 | **Analytics** | Query live GA4 and Search Console data, compare complete periods, inspect URLs, manage sitemaps, and update supported measurement configuration |
 | **Content** | Turn search demand into editorial plans, briefs, articles, landing pages, metadata, and structured data |
 
-The NotFair Plugin currently ships **45 skills** across SEO, GEO, paid media, advertising platforms, analytics, WordPress, and CRM.
+The NotFair Plugin currently ships **46 skills** across SEO, GEO, paid media, advertising platforms, analytics, Google Business Profile, WordPress, and CRM.
 
 ## Quick start
 
@@ -149,7 +151,7 @@ Background reading on connecting ad accounts to AI agents and choosing a setup:
 Marketing work gets unreliable when every request goes through the same vague prompt. The NotFair Plugin splits the work into focused, testable procedures.
 
 - **Specialized:** each skill has a defined job, required inputs, decision rules, and output format.
-- **Evidence-led:** live-data workflows use Search Console, Google Analytics, Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, WordPress, or GoHighLevel instead of guessing from generic best practices.
+- **Evidence-led:** live-data workflows use Search Console, Google Analytics, Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads, Google Business Profile, WordPress, or GoHighLevel instead of guessing from generic best practices.
 - **Safe by design:** read-only review comes before mutation, paid-media changes stay explicit, and unsupported capabilities are never implied.
 - **Host-agnostic:** the canonical skills are plain files, not logic trapped inside one agent runtime.
 - **Forkable:** everything is MIT licensed, so teams can review and adapt the workflows to their own standards.
@@ -169,7 +171,7 @@ Marketing work gets unreliable when every request goes through the same vague pr
 | [`schema-markup-generator`](seo/schema-markup-generator/) | Creates and validates JSON-LD structured data. |
 | [`broken-link-checker`](seo/broken-link-checker/) | Finds broken internal and external links and reports site-health issues. |
 | [`geo-optimizer`](seo/geo-optimizer/) | Audits AI search crawler access, improves content, and measures citations, recommendations, and brand facts in AI answers. |
-| [`local-seo`](seo/local-seo/) | Reviews Google Business Profile, local pages, NAP consistency, reviews, and local schema. |
+| [`local-seo`](seo/local-seo/) | Reviews local-pack ranking, NAP consistency, citations, local pages, and local schema. |
 | [`hreflang-international`](seo/hreflang-international/) | Diagnoses hreflang, canonical, language, and regional targeting problems. |
 | [`sitemap-audit`](seo/sitemap-audit/) | Checks XML sitemap structure, freshness, coverage, and URL validity. |
 | [`image-seo`](seo/image-seo/) | Reviews alt text, formats, compression, responsive images, CLS, and image discovery. |
@@ -195,7 +197,7 @@ Marketing work gets unreliable when every request goes through the same vague pr
 | [`paid-ads-reddit`](paid-ads/paid-ads-reddit/) | Audits and operates connected Reddit Ads campaigns, ad groups, ads, audiences, pixels, and budgets. |
 | [`paid-ads-tiktok`](paid-ads/paid-ads-tiktok/) | Audits and operates connected TikTok Ads delivery, creative, targeting, and budgets. |
 | [`paid-ads-amazon`](paid-ads/paid-ads-amazon/) | Plans and reviews Amazon Ads with margin-aware ACoS guardrails. |
-| [`paid-ads-chatgpt`](paid-ads/paid-ads-chatgpt/) | Designs bounded ChatGPT Ads experiments or reviews verified exports. |
+| [`paid-ads-chatgpt`](paid-ads/paid-ads-chatgpt/) | Audits and operates connected ChatGPT Ads campaigns, ad groups, ads, targeting, creative, and budgets. |
 | [`paid-ads-integrations`](paid-ads/paid-ads-integrations/) | Verifies connector, account, and tool access before promising a capability. |
 | [`paid-ads-guide`](paid-ads/paid-ads-guide/) | Explains installation, supported platforms, limits, and troubleshooting. |
 
@@ -223,6 +225,12 @@ Marketing work gets unreliable when every request goes through the same vague pr
 |---|---|
 | [`google-analytics`](analytics/google-analytics/) | Analyzes live GA4 acquisition, engagement, pages, events, and conversions and safely manages supported measurement configuration. |
 | [`search-console`](analytics/search-console/) | Analyzes live Search Console queries and pages, inspects URLs, and manages approved sitemap submissions. |
+
+### Google Business Profile
+
+| Skill | What it does |
+|---|---|
+| [`google-business-profile`](google-business-profile/) | Operates connected listings: hours, categories, services, photos, posts, reviews, performance, and approved listing changes. |
 
 ### WordPress
 
@@ -252,10 +260,12 @@ The agent chooses tools from the live server's instructions and capability descr
 | **LinkedIn Ads** | Campaign groups, campaigns, creatives, analytics, targeting, conversions, and leads | One NotFair connection |
 | **Reddit Ads** | Campaigns, ad groups, ads, reporting, audiences, pixels, funding instruments, and approved mutations | One NotFair connection |
 | **TikTok Ads** | Advertiser delivery, reporting, creative, targeting, and approved mutations | One NotFair connection |
+| **ChatGPT Ads** | Campaigns, ad groups, ads, insights, conversions, and approved mutations (`openai_ads`, API-key connect) | One NotFair connection |
+| **Google Business Profile** | Listings, reviews, posts, photos, performance, and approved listing mutations | One NotFair connection |
 | **WordPress** | Connected site content, media, comments, design, settings, plugins, themes, and approved mutations | One NotFair connection |
 | **GoHighLevel** | Contacts, conversations, opportunities, calendars, and approved CRM mutations | One NotFair connection |
 
-Supported account operations come from the live connection. Changes must stay within the user's authorization and be verified against the resulting account state. Amazon and ChatGPT Ads remain planning or export-review workflows unless the current agent session exposes a verified connector. Live WordPress work uses `/notfair:wordpress`.
+Supported account operations come from the live connection. Changes must stay within the user's authorization and be verified against the resulting account state. Amazon Ads remains a planning or export-review workflow unless the current agent session exposes a verified connector. Live ChatGPT Ads work uses `/notfair:paid-ads-chatgpt`. Live Google Business Profile work uses `/notfair:google-business-profile`. Live WordPress work uses `/notfair:wordpress`.
 
 ## Privacy and support
 

@@ -9,6 +9,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Operate connected ChatGPT Ads (`openai_ads`) through the live NotFair MCP:
+  Advertiser API-key connect, `dryRun` by default, paused creates, money in
+  micros, `$25` USD daily campaign minimum, and a 10,000-row per-account hourly
+  write budget. Amazon Ads stays plan-only.
+- Add a live Google Business Profile operator skill with the MCP capability
+  names, preview-token approval rules, and listing limits. Keep `local-seo` for
+  ranking and NAP diagnosis.
+
 ## [0.27.25] — 2026-11-11
 
 - Reuse public evidence across SEO and GEO checks; continue when Search Console

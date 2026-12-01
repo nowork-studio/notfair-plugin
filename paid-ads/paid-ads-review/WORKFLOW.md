@@ -15,7 +15,7 @@ Read `../shared/operating-contract.md` and `../shared/measurement-framework.md`.
 
 Check which sources are actually connected, request the missing export rather than reporting a failed call, and use the most recent complete equivalent window. For every source, keep currency, conversion definition, attribution window, and reporting lag visible. Verify tracking before treating CPA, ROAS, or revenue as a decision-grade metric.
 
-For live platform accounts, hand data collection and diagnostics to `/notfair:google-ads`, `/notfair:meta-ads`, `/notfair:paid-ads-x`, `/notfair:paid-ads-linkedin`, `/notfair:paid-ads-reddit`, or `/notfair:paid-ads-tiktok`. Keep Amazon and ChatGPT Ads review grounded in a verified connector or supplied platform export.
+For live platform accounts, hand data collection and diagnostics to `/notfair:google-ads`, `/notfair:meta-ads`, `/notfair:paid-ads-x`, `/notfair:paid-ads-linkedin`, `/notfair:paid-ads-reddit`, `/notfair:paid-ads-tiktok`, or `/notfair:paid-ads-chatgpt`. Keep Amazon Ads review grounded in a verified connector or supplied platform export.
 
 ## Report the decision, not a dashboard transcription
 

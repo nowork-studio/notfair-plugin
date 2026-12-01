@@ -28,6 +28,7 @@ Read `../shared/operating-contract.md`. Treat tool discovery as the source of tr
 | LinkedIn Ads | Universal NotFair MCP `linkedin_ads_` tools; resolve `~~linkedin-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-linkedin` |
 | Reddit Ads | Universal NotFair MCP `reddit_ads_` tools; resolve `~~reddit-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-reddit` |
 | TikTok Ads | Universal NotFair MCP `tiktok_ads_` tools; resolve `~~tiktok-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-tiktok` |
-| Amazon, ChatGPT Ads | No first-party NotFair surface declared by this plugin | Request a verified connector or export; stay plan/review-only |
+| ChatGPT Ads | Universal NotFair MCP `openai_ads_` tools; resolve `~~openai-ads`. Connect with an Advertiser API key | Connect/re-authorize at `/manage-ads-accounts/openai-ads`, then use `/notfair:paid-ads-chatgpt` |
+| Amazon Ads | No first-party NotFair surface declared by this plugin | Request a verified connector or export; stay plan/review-only |
 
 Never invent a router, endpoint, tool name, account ID, or platform capability. Quote prices, quotas, and platform eligibility only from current official documentation when a user asks; do not infer them from a plan or another connector.

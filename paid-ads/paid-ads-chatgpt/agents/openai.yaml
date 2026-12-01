@@ -1,4 +1,4 @@
 interface:
-  display_name: "ChatGPT Ads Planning"
-  short_description: "Plan ChatGPT Ads experiments without unsupported claims"
-  default_prompt: "Use $paid-ads-chatgpt to plan a ChatGPT Ads experiment or review its results."
+  display_name: "ChatGPT Ads"
+  short_description: "Audit and operate ChatGPT Ads safely"
+  default_prompt: "Use $paid-ads-chatgpt to audit my connected ChatGPT Ads account and prioritize improvements."

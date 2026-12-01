@@ -1,7 +1,7 @@
 {
   "name": "notfair",
   "version": "0.27.25",
-  "description": "The official ads, analytics, SEO, and GEO plugin from NotFair. Operate Google, Meta, X, LinkedIn, Reddit, and TikTok Ads; WordPress and GoHighLevel; analyze Google Search Console and GA4; and run open-source search and content workflows from any compatible agent.",
+  "description": "The official ads, analytics, SEO, and GEO plugin from NotFair. Operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads; Google Business Profile, WordPress, and GoHighLevel; analyze Google Search Console and GA4; and run open-source search and content workflows from any compatible agent.",
   "author": {
     "name": "NotFair",
     "url": "https://notfair.co"
@@ -32,6 +32,7 @@
     "./skills/google-analytics",
     "./skills/search-console",
     "./skills/wordpress",
+    "./skills/google-business-profile",
     "./skills/gohighlevel",
     "./skills/seo-analysis",
     "./skills/content-writer",
