@@ -62,28 +62,17 @@ Collect what you need. Don't ask for things you can infer.
 - **Competitors** — what currently ranks? (offer to research if you have web access)
 
 ### For content improvement:
-- **The content** — read the existing page (URL via firecrawl/web, or file path)
+- **The content** — read the existing page (URL via web fetch, or file path)
 - **Target keyword** — ask if not obvious from the content
 - **Goal** — better rankings, better conversion, or both?
 
-If spawned by seo-analysis, this context is already provided. Use it directly.
+If the user or a calling workflow already supplied this context, use it directly.
 
 ---
 
 ## Step 3 — Read the Guidelines
 
-Locate and read the content writing reference:
-
-```bash
-CONTENT_REF=$(find ~/.claude/plugins ~/.claude/skills ~/.codex/skills .agents/skills -name "content-writing.md" -path "*content-writer*" 2>/dev/null | head -1)
-if [ -z "$CONTENT_REF" ]; then
-  echo "WARNING: Could not find content-writing.md reference"
-else
-  echo "Reference at: $CONTENT_REF"
-fi
-```
-
-Read `$CONTENT_REF` (or `references/content-writing.md` if invoked directly).
+Read [`references/content-writing.md`](references/content-writing.md).
 Follow the guidelines precisely throughout Steps 4-6.
 
 ---
@@ -94,7 +83,7 @@ Follow the guidelines precisely throughout Steps 4-6.
 
 1. **Classify search intent** — informational or commercial investigation.
    If the intent is transactional, tell the user a landing page would rank better.
-2. **SERP analysis** — if you have web access (firecrawl, WebSearch, browse), search
+2. **SERP analysis** — if you have web search or fetch access, search
    the target keyword. Note what the top 5 results use: format, depth, subtopics
    covered, what they miss.
 3. **Define your angle** — what makes this post different? Original data, first-hand
@@ -133,8 +122,8 @@ Inline images: [3+ planned with role + placement]
 ## FAQ
 ```
 
-7. **Present outline for approval** before writing. If spawned by seo-analysis with
-   clear context, proceed directly but show the outline as you go.
+7. **Present outline for approval** before writing. If the user already
+   supplied a clear brief, proceed directly but show the outline as you go.
 
 ### Landing pages
 

@@ -100,9 +100,8 @@ Do **not** invent credentials. If a skill needs auth that isn't present, surface
 
 ## Step 5 — Verify and hand back
 
-1. Confirm `AGENTS.md` is readable from the working directory.
-2. Confirm at least one entry point (e.g., `skills/seo-analysis/SKILL.md`) and its full workflow (`seo/seo-analysis/WORKFLOW.md`) is readable.
-3. Tell the user: "NotFair is installed. Try `/notfair:google-ads-audit` for ads or `/notfair:seo-analysis` for SEO."
+1. For Claude Code and Codex, confirm the plugin appears as installed and the `NotFair` MCP connection is authenticated. For Hermes and generic agents, confirm `AGENTS.md`, at least one entry point (e.g., `skills/seo-analysis/SKILL.md`), and its full workflow (`seo/seo-analysis/WORKFLOW.md`) are readable from the checkout.
+2. Tell the user: "NotFair is installed. Try `/notfair:google-ads-audit` for ads or `/notfair:seo-analysis` for SEO."
 
 ---
 
