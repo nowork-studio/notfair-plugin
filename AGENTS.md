@@ -12,7 +12,7 @@ For repository maintenance, read [`docs/plugin-development.md`](docs/plugin-deve
 
 1. **Match the user's intent** against the rows below.
 2. **Read the named skill's `SKILL.md`** from the path shown.
-3. **Follow the procedure** in that SKILL.md exactly.
+3. **Follow the workflow** that SKILL.md points to.
 
 Skills under `skills/` are **host-agnostic**; each entry loads its full workflow from the corresponding category folder — they work the same on every supported agent host.
 
@@ -111,7 +111,7 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 
 Amazon Ads remains a planning/review workflow unless the current session exposes a verified connector. ChatGPT Ads is live after an Advertiser API key is connected in the selected workspace. This plugin contains declarative workflows and a remote OAuth MCP connection; it has no bundled local programs, local CMS credential wizard, or automatic hooks.
 
-Skills check for missing credentials at startup and walk the user through setup. Do not invent credentials or skip skills silently — surface the gap.
+When a skill needs a platform that is not connected, surface the gap and walk the user through the connection flow the live server returns. Do not invent credentials or skip skills silently.
 
 ---
 
@@ -134,8 +134,9 @@ Re-running the installer rewrites only inside the fence. Anything outside is pre
 When a new skill is added or removed in this repo, update:
 
 1. The relevant table above in this file.
-2. `.claude-plugin/plugin.json` → `skills` array.
-3. All host plugin manifests and `.claude-plugin/marketplace.json` (version bump).
-4. `CHANGELOG.md` (user-facing note).
+2. `skills/<name>/SKILL.md`, the entry point that links to the category `WORKFLOW.md`.
+3. `.claude-plugin/plugin.json` → `skills` array.
+4. All host plugin manifests and `.claude-plugin/marketplace.json` (version bump).
+5. `CHANGELOG.md` (user-facing note).
 
 A skill that exists on disk but is missing from this file or `plugin.json` is invisible to agents.
