@@ -1,6 +1,6 @@
 {
   "name": "notfair",
-  "version": "0.27.25",
+  "version": "0.27.26",
   "description": "Operate ads and analytics, and run open-source SEO, GEO, and content workflows with NotFair.",
   "contextFileName": "AGENTS.md",
   "mcpServers": {

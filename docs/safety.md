@@ -9,7 +9,7 @@ Before calling any tool that mutates live state, stop and get the user's explici
 - **Ad platforms** (Google Ads, Meta, X, LinkedIn, Reddit, TikTok, Amazon, ChatGPT ads): any change to budget, bid, bid strategy, target CPA/ROAS, campaign/ad group/ad/keyword status (enable, pause, remove), new campaigns, ads, keywords, negatives, audiences, assets, or anything else that can change spend or delivery.
 - **WordPress**: any content create/update/status/delete, media, terms, comments, design, settings, plugin/theme/core admin, HTML publish/delete, jobs, or restore.
 - **CRM** (GoHighLevel and any other CRM connector): any create, update, delete, tag, message send, pipeline/opportunity move, appointment, invoice, or workflow trigger.
-- **Local CMS scripts** that push changes (WordPress, Strapi, Contentful, Ghost) and anything else that publishes.
+- **Google Business Profile** listing edits, review replies, posts, photos, hours, and any other publishing action.
 
 How to ask:
 
