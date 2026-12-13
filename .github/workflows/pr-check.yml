@@ -107,10 +107,6 @@ jobs:
               ".mcp.json",
           )
 
-          # Existing breakage that is not a real missing file. Add (source, target) pairs
-          # with a comment explaining why the check should pass. Leave empty when main is clean.
-          ALLOWLISTED_REFS: set[tuple[str, str]] = set()
-
           MD_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
           MD_REFDEF = re.compile(r"^\[(?:[^\]]+)\]:\s+(\S+)", re.M)
           BACKTICK = re.compile(r"`([^`]+)`")
@@ -286,8 +282,6 @@ jobs:
               if not target or skip_target(target):
                   return
               source_rel = rel(source)
-              if (source_rel, raw_target) in ALLOWLISTED_REFS or (source_rel, target) in ALLOWLISTED_REFS:
-                  return
 
               candidates = []
               if from_root:
@@ -332,7 +326,7 @@ jobs:
               return found
 
 
-          def check_manifests() -> str:
+          def check_manifests() -> dict:
               loaded: dict[str, object] = {}
               for relative in JSON_FILES:
                   path = ROOT / relative
@@ -365,17 +359,6 @@ jobs:
                           plugins[0],
                           ("name", "source", "version", "description"),
                       )
-                  meta_version = nested(marketplace, "metadata", "version")
-                  plugin_version = nested(marketplace, "plugins", 0, "version")
-                  if (
-                      isinstance(meta_version, str)
-                      and isinstance(plugin_version, str)
-                      and meta_version != plugin_version
-                  ):
-                      error(
-                          f"{rel(marketplace_path)}: metadata.version {meta_version!r} != "
-                          f"plugins[0].version {plugin_version!r}"
-                      )
 
               versions: dict[str, str] = {}
               for relative in VERSIONED_MANIFESTS:
@@ -388,14 +371,12 @@ jobs:
                   version = data.get("version")
                   if isinstance(version, str):
                       versions[relative] = version
-              if isinstance(nested(marketplace, "metadata", "version"), str):
-                  versions[".claude-plugin/marketplace.json#metadata"] = str(
-                      nested(marketplace, "metadata", "version")
-                  )
-              if isinstance(nested(marketplace, "plugins", 0, "version"), str):
-                  versions[".claude-plugin/marketplace.json#plugins[0]"] = str(
-                      nested(marketplace, "plugins", 0, "version")
-                  )
+              for key, version in (
+                  ("metadata", nested(marketplace, "metadata", "version")),
+                  ("plugins[0]", nested(marketplace, "plugins", 0, "version")),
+              ):
+                  if isinstance(version, str):
+                      versions[f".claude-plugin/marketplace.json#{key}"] = version
               unique = set(versions.values())
               if len(unique) > 1:
                   error(
@@ -411,21 +392,17 @@ jobs:
                       if looks_like_path(target) or target in {"AGENTS.md", "./"}:
                           check_ref(path, target, from_root=True)
 
-              plugin_version = ""
-              if isinstance(plugin, dict) and isinstance(plugin.get("version"), str):
-                  plugin_version = plugin["version"]
-              return plugin_version
+              return plugin if isinstance(plugin, dict) else {}
 
 
-          def check_skills() -> None:
-              plugin = load_json(ROOT / ".claude-plugin/plugin.json")
+          def check_skills(files: list[Path], plugin: dict) -> int:
               registered: list[str] = []
-              if isinstance(plugin, dict) and isinstance(plugin.get("skills"), list):
+              if isinstance(plugin.get("skills"), list):
                   registered = [str(item) for item in plugin["skills"]]
 
               skill_files = sorted(
                   path
-                  for path in tracked_files()
+                  for path in files
                   if path.name == "SKILL.md" and path.parent.parent == ROOT / "skills"
               )
               seen_names: set[str] = set()
@@ -452,7 +429,7 @@ jobs:
                   if not (ROOT / item / "SKILL.md").is_file():
                       error(f"{item}: registered skill is missing SKILL.md")
 
-              for path in tracked_files():
+              for path in files:
                   if path.name == "WORKFLOW.md":
                       parse_frontmatter(path)
 
@@ -460,62 +437,32 @@ jobs:
               if agents.is_file():
                   for match in SKILL_PATH.findall(agents.read_text(encoding="utf-8")):
                       check_ref(agents, match, from_root=True)
+              return len(skill_files)
 
 
-          def check_markdown_and_templates() -> None:
-              files = tracked_files()
+          def check_package(files: list[Path]) -> None:
               for path in files:
+                  if path.suffix.lower() in {".py", ".sh", ".in"}:
+                      error(f"{rel(path)}: scripts and templates cannot ship in the plugin")
                   if path.suffix == ".md":
                       for target in markdown_targets(path.read_text(encoding="utf-8")):
                           check_ref(path, target, from_root=False)
 
-              templates = [
-                  path
-                  for path in files
-                  if path.suffix == ".in" and "distribution" in path.parts
-              ]
-              if not templates:
-                  print("distribution templates: none present; skipped")
-                  return
-              print(f"distribution templates: checking {len(templates)} file(s)")
-              for path in templates:
-                  for target in markdown_targets(path.read_text(encoding="utf-8")):
-                      check_ref(path, target, from_root=False)
-
 
           def main() -> int:
-              os.chdir(ROOT)
-              check_manifests()
-              check_skills()
-              check_markdown_and_templates()
+              files = tracked_files()
+              plugin = check_manifests()
+              skill_count = check_skills(files, plugin)
+              check_package(files)
               if errors:
                   print(f"plugin check failed ({len(errors)}):")
                   for message in errors:
                       print(f"  - {message}")
                   return 1
-              skill_count = len(list((ROOT / "skills").glob("*/SKILL.md")))
-              plugin = load_json(ROOT / ".claude-plugin/plugin.json")
-              version = plugin.get("version") if isinstance(plugin, dict) else "unknown"
-              print(
-                  f"plugin check passed: {skill_count} skills, "
-                  f"host version {version}, "
-                  f"{len(ALLOWLISTED_REFS)} allowlisted refs"
-              )
+              print(f"plugin check passed: {skill_count} skills, host version {plugin['version']}")
               return 0
 
 
           if __name__ == "__main__":
               sys.exit(main())
           PY
-
-      - name: Lint shell scripts
-        run: |
-          scripts="$(git ls-files '*.sh')"
-          if [ -z "$scripts" ]; then
-            echo "No shell scripts; skipping shellcheck."
-            exit 0
-          fi
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq shellcheck
-          echo "$scripts" | xargs --no-run-if-empty shellcheck
-
