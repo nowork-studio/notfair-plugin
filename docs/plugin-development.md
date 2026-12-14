@@ -40,7 +40,7 @@ This code ships to real users. Sycophancy and rubber-stamping cost us credibilit
 - Registered via `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` (Claude Code), `.codex-plugin/plugin.json` (Codex), and `AGENTS.md` (every host's resolver).
 - Paired with one universal NotFair MCP server for Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads plus Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel (OAuth at notfair.co; ChatGPT Ads uses an Advertiser API key).
 
-## Critical: this ships to users
+## This ships to users
 
 - Treat every commit as a release candidate. Broken skills, bad prompts, or missing files become customer bug reports.
 - Never add internal-only notes, secrets, credentials, dev scratch files, or references to private infra. This repo is public.
@@ -54,7 +54,7 @@ The product is **NotFair**. All user-facing text, documentation, skill descripti
 
 1. Create/edit the skill directory under the appropriate category (`google-ads/`, `seo/`, etc.) with a `WORKFLOW.md` containing the complete workflow and valid frontmatter.
 2. **Register it in `AGENTS.md`** under the matching intent table. A skill that isn't in `AGENTS.md` is invisible to Codex, Hermes, and any non-Claude host.
-3. **Register it in `.claude-plugin/plugin.json`** under the `skills` array, pointing at `./skills/<name>`. A skill that exists on disk but isn't registered will NOT appear in the installed Claude Code plugin — this has already bitten us once with `ads-landing`.
+3. **Register it in `.claude-plugin/plugin.json`** under the `skills` array, pointing at `./skills/<name>`. A skill that exists on disk but isn't registered will NOT appear in the installed Claude Code plugin.
 4. **Create its entry under `skills/`** using the workflow's frontmatter name. Copy only the frontmatter, then link to the full `WORKFLOW.md`; every host uses this same entry. Do not create symlinks.
 5. Bump the version in all manifests so upgrades propagate:
    - `.claude-plugin/plugin.json` → `version`

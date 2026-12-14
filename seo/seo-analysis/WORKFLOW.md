@@ -55,7 +55,7 @@ content, and mark inferred personas as hypotheses. Use
 business discussion. Reuse a supplied previous report to compare resolved,
 improved, unchanged, and worsened issues.
 
-## Phase 4 — Search Console analysis (when available)
+## Search Console analysis (when available)
 
 Use what the live connector or supplied report actually returned. Search
 Analytics commonly returns dimension keys and click, impression, CTR and position
@@ -90,7 +90,7 @@ When search data is missing, skip traffic and query recommendations that require
 it. A verified public problem (wrong canonical, broken CTA, stale product fact)
 can still be prioritized without a click forecast.
 
-## Phase 5 — Technical SEO Audit
+## Technical SEO audit
 
 Use available public fetch, browser, or a supplied crawl. Start with the home
 page and a small representative set of commercial pages, top organic landings,
@@ -118,7 +118,7 @@ For each audited page, fetch the actual `<title>` and `<meta name="description">
 from the live HTML. Then cross-reference against GSC data:
 
 1. **Title vs top query alignment**: For each page, look up the top 3 queries
-   that page ranks for in `ctr_gaps_by_page`. Does the title tag contain the
+   that page ranks for in the query-by-page Search Console rows. Does the title tag contain the
    primary ranking query or a close variant? If the title is generic (e.g.,
    "Home", "Services", "Blog") while the page ranks for specific queries, that is
    a mismatch — the title is failing to confirm relevance and hurting CTR.
@@ -231,11 +231,11 @@ requirements.
 - Touch targets large enough (48px minimum)?
 - Text readable without zooming?
 - No horizontal scrolling?
-- Cross-reference mobile usability findings from the optional URL Inspection results URL Inspection
+- Cross-reference mobile usability findings from optional URL Inspection results
 
 ---
 
-## Phase 5.5 — Analyze supplied or connected performance evidence
+## Performance evidence
 
 Run this phase only when measured performance evidence is available. Otherwise
 state the evidence gap and do not infer a score from page markup.
@@ -256,11 +256,11 @@ Field data is more authoritative than lab data for SEO — Google uses CrUX data
 for rankings. If field data is available, lead with it. If not (low-traffic
 sites often lack CrUX data), use lab data and note it's synthetic.
 
-**3. Cross-Reference with Other Phases**:
+**3. Cross-reference with the other sections**:
 - **Observed device split**: If mobile performance score is significantly lower
   than desktop, and the observed data shows mobile traffic underperforming, the
   performance gap is likely a contributing factor.
-- **Phase 5 technical audit**: Correlate specific opportunities (e.g.,
+- **Technical SEO audit**: Correlate specific opportunities (e.g.,
   "Eliminate render-blocking resources") with the technical findings (e.g.,
   render-blocking scripts in `<head>`). This gives concrete evidence for
   technical fixes.
@@ -281,7 +281,7 @@ site's overall performance profile.
 
 ---
 
-## Phase 6 — Report
+## Report
 
 Lead with up to five verified priorities; do not pad the list. For each, give
 the affected URL, evidence, proposed change, expected mechanism, effort and
@@ -293,7 +293,7 @@ source and access gaps; indexing versus eligibility; metadata, schema and links;
 observed trends; and a short sequence for follow-up. Use the user's requested
 format when supplied.
 
-## Phase 7 — Targeted Skill Handoffs (Optional)
+## Targeted skill handoffs (optional)
 
 After delivering the report, surface the follow-up actions based on what was
 found. Only offer handoffs where the audit actually found issues — do not offer
