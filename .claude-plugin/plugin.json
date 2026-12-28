@@ -1,6 +1,6 @@
 {
   "name": "notfair",
-  "version": "0.27.28",
+  "version": "0.27.29",
   "description": "The official ads, analytics, SEO, and GEO plugin from NotFair. Operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads; Google Business Profile, WordPress, and GoHighLevel; analyze Google Search Console and GA4; and run open-source search and content workflows from any compatible agent.",
   "author": {
     "name": "NotFair",
@@ -59,7 +59,6 @@
   "homepage": "https://notfair.co",
   "repository": "https://github.com/nowork-studio/notfair-plugin",
   "license": "MIT",
-  "icon": "./assets/notfair-icon.png",
   "documentationUrl": "https://github.com/nowork-studio/notfair-plugin#readme",
   "supportUrl": "https://notfair.co/contact",
   "privacyPolicyUrl": "https://notfair.co/privacy",
