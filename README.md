@@ -1,11 +1,3 @@
 # NotFair for Claude
 
-Install NotFair from the Claude Directory. Connect NotFair through OAuth and select the workspace containing the accounts you need. See [connection guidance](docs/mcp-connection.md) and [safety rules](docs/safety.md).
-
-This edition includes all 47 workflows with shorter reference guides. To install the full edition in Claude Code:
-
-```text
-/plugin install notfair --marketplace nowork-studio/notfair-plugin
-```
-
-[Full documentation and installation options](https://github.com/nowork-studio/notfair-plugin#readme).
+Use 47 concise skills for advertising, search, analytics, business listings, WordPress and CRM. For live work authorize NotFair and select the workspace with the accounts you need. See [operating rules](docs/directory-operations.md).

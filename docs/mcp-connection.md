@@ -31,26 +31,3 @@ result. Do not route writes through a read-only capability. Only claim success,
 rollback support, stored history, or account access when the live result supports
 it. If a capability is unavailable, explain that limitation rather than inventing
 a tool or declaring the entire platform unsupported.
-
-## Upgrade an existing installation
-
-Update or reinstall the plugin through your host and start a new session. Keep
-one `NotFair` connection at the URL above. If you manually added older per-platform
-NotFair connections, remove those redundant host entries after the new connection
-works. Plugin updates cannot remove entries you created outside the plugin.
-Reauthorize the new connection when prompted; existing dedicated-platform tokens
-do not grant the new `notfair` resource audience. Connect any missing platforms
-inside the selected NotFair workspace.
-
-For a manual host configuration:
-
-```json
-{
-  "mcpServers": {
-    "NotFair": {
-      "type": "http",
-      "url": "https://notfair.co/api/mcp/notfair"
-    }
-  }
-}
-```
