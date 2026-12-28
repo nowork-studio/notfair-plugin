@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Meridian MMM"
+  short_description: "Check MMM data or review Meridian results"
+  default_prompt: "Use $paid-ads-meridian to check whether my sales and advertising exports are ready for marketing mix modeling."

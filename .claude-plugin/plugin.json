@@ -1,6 +1,6 @@
 {
   "name": "notfair",
-  "version": "0.27.26",
+  "version": "0.27.27",
   "description": "The official ads, analytics, SEO, and GEO plugin from NotFair. Operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads; Google Business Profile, WordPress, and GoHighLevel; analyze Google Search Console and GA4; and run open-source search and content workflows from any compatible agent.",
   "author": {
     "name": "NotFair",
@@ -13,6 +13,7 @@
     "./skills/paid-ads-integrations",
     "./skills/paid-ads-launch",
     "./skills/paid-ads-review",
+    "./skills/paid-ads-meridian",
     "./skills/paid-ads-optimize",
     "./skills/paid-ads-creative",
     "./skills/paid-ads-x",

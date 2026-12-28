@@ -30,7 +30,7 @@ Each skill has one discoverable `skills/<name>/SKILL.md` entry point. It loads a
 | **Analytics** | Query live GA4 and Search Console data, compare complete periods, inspect URLs, manage sitemaps, and update supported measurement configuration |
 | **Content** | Turn search demand into editorial plans, briefs, articles, landing pages, metadata, and structured data |
 
-The NotFair Plugin currently ships **46 skills** across SEO, GEO, paid media, advertising platforms, analytics, Google Business Profile, WordPress, and CRM.
+The NotFair Plugin currently ships **47 skills** across SEO, GEO, paid media, advertising platforms, analytics, Google Business Profile, WordPress, and CRM.
 
 ## Quick start
 
@@ -190,6 +190,7 @@ Marketing work gets unreliable when every request goes through the same vague pr
 | [`paid-ads-setup`](paid-ads/paid-ads-setup/) | Connects accounts and captures business, economics, tracking, and budget context. |
 | [`paid-ads-launch`](paid-ads/paid-ads-launch/) | Produces a reviewable campaign or multi-channel experiment plan before spend begins. |
 | [`paid-ads-review`](paid-ads/paid-ads-review/) | Creates comparable weekly or monthly scorecards and checks tracking health. |
+| [`paid-ads-meridian`](paid-ads/paid-ads-meridian/) | Checks sales and ad exports for Google Meridian marketing mix modeling and reviews existing results. Model fitting happens separately. |
 | [`paid-ads-optimize`](paid-ads/paid-ads-optimize/) | Finds waste and pacing problems, then proposes narrow, reversible changes. |
 | [`paid-ads-creative`](paid-ads/paid-ads-creative/) | Develops cross-channel concepts, claim ledgers, fatigue hypotheses, and test briefs. |
 | [`paid-ads-x`](paid-ads/paid-ads-x/) | Audits and operates connected X Ads campaigns, line items, targeting, creative, audiences, and budgets. |

@@ -19,7 +19,7 @@ review; it does not establish approval or availability in any host.
   Review live performance and prepare changes for user approval.
 
 The repository contains `.cursor-plugin/plugin.json`, the portable root
-`plugin.json`, 46 discoverable skills, and their bundled workflows. The native
+`plugin.json`, 47 discoverable skills, and their bundled workflows. The native
 manifest explicitly loads `.mcp.json`; portable hosts use `mcp.json`. Both
 register the same NotFair endpoint, using the transport label each host expects.
 
@@ -30,7 +30,7 @@ register the same NotFair endpoint, using the transport label each host expects.
    reload Cursor, and confirm its components under **Customize**. An installed
    marketplace copy with the same name takes precedence over a local copy;
    verify which version is loaded before testing.
-2. Confirm 46 skills and one NotFair MCP connection at
+2. Confirm 47 skills and one NotFair MCP connection at
    `https://notfair.co/api/mcp/notfair`. A previously installed copy with multiple
    platform connectors must be refreshed before it can verify this release.
 3. Complete the host's OAuth flow with a NotFair account and select the intended
