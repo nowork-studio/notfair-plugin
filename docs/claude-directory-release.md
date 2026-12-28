@@ -19,7 +19,7 @@ sed -n "/^          python3 - <<'PY'$/,/^          PY$/p" .github/workflows/pr-c
 ```
 
 The build uses the manifest, workflow bodies, skill descriptions, safety rules,
-MCP connection, icon, license and shared references. Update
+MCP connection, license and shared references. Update
 [the short guides](directory-references.md) alongside their full counterparts.
 Keep the combined non-image files at or below 500 KiB. Never include agent
 instruction files or local programs in the Directory tree.
@@ -37,7 +37,7 @@ unset GIT_INDEX_FILE
 git diff --stat origin/claude-directory "$release"
 ```
 
-After verification, run `git push origin "$release:refs/heads/claude-directory"`.
+After verification, run `git push origin "${release}:refs/heads/claude-directory"`.
 Confirm the portal shows the same commit. The build itself has no push permission.
 
 ## Package review
@@ -45,13 +45,15 @@ Confirm the portal shows the same commit. The build itself has no push permissio
 - Confirm all host plugin manifests and marketplace versions match.
 - Confirm exactly 47 registered skill entry points, unique names, matching
   workflow frontmatter, and contained relative references.
-- Keep only Markdown, UTF-8 text, JSON, YAML, and permitted images. Do not include
+- Keep only Markdown, JSON and the plain text license in the Directory build. Do not include
   programs, shebang files, NUL bytes, package-manager configuration, links to files
   outside the plugin, symbolic links, submodules, OS metadata, or helper downloads.
-- Keep files below 256 KiB, the icon below 2 MiB, and the package below 512 files.
+- Keep files below 256 KiB and the package below 512 files.
 - Validate `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` with
   `claude plugin validate`. Check the exact committed archive as well as the
-  working tree. A README, license and PNG icon are retained.
+  working tree. Keep the icon on the full plugin only. Directory review refused
+  the image in 0.27.28. Check that the generated manifest omits the icon field
+  and the package contains no images or fonts.
 - Exercise relevant declarative eval cases in the intended host. Use only
   authorized test accounts for live reads or approved writes. Record unavailable
   access as a gap rather than a passed end-to-end check.

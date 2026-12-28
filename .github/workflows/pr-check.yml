@@ -465,7 +465,7 @@ jobs:
                   compact[name] = body.strip() + "\n"
 
               fixed = {".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
-                       ".mcp.json", "assets/notfair-icon.png", "LICENSE",
+                       ".mcp.json", "LICENSE",
                        "docs/safety.md", "docs/mcp-connection.md"}
               safety_summaries = tuple(
                   "Follow [`../../docs/safety.md`](../../docs/safety.md). Never " + action
@@ -509,7 +509,12 @@ jobs:
                                           and src.suffix in {".md", ".json"}):
                       target = dest / name
                       target.parent.mkdir(parents=True, exist_ok=True)
-                      if name in compact:
+                      if name == ".claude-plugin/plugin.json":
+                          # Directory review refused the bundled image. Keep other hosts unchanged.
+                          manifest = plugin.copy()
+                          manifest.pop("icon", None)
+                          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+                      elif name in compact:
                           target.write_text(compact.pop(name))
                       elif src.suffix == ".json" and name not in fixed:
                           data = json.loads(src.read_text())
@@ -528,12 +533,13 @@ jobs:
                   "[Full documentation and installation options](https://github.com/nowork-studio/notfair-plugin#readme).\n"
               )
               package = [p for p in dest.rglob("*") if p.is_file()]
-              size = sum(p.stat().st_size for p in package if p.suffix != ".png")
+              size = sum(p.stat().st_size for p in package)
               print(f"Directory: {len(workflows)} skills, {len(package)} files, {size} non-image bytes")
               for p in package:
                   assert ".claude/rules" not in p.relative_to(dest).as_posix()
                   assert p.name not in {"AGENTS.md", "CLAUDE.md", "CLAUDE.local.md"} and not p.is_symlink()
-                  assert p.stat().st_size < (2097152 if p.suffix == ".png" else 262144)
+                  assert p == dest / "LICENSE" or p.suffix in {".md", ".json"}, p
+                  assert p.stat().st_size < 262144 and "\x00" not in p.read_text(), p
                   if p.suffix == ".md":
                       for raw in markdown_targets(p.read_text()):
                           if skip_target(raw):
