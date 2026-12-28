@@ -1,9 +1,44 @@
-# Shared plugin release checklist
+# Claude Directory release checklist
 
-Every host and the Claude Directory use the repository root on `main`. There is
-no generated distribution or separate release branch. Version 0.27.21 removes the
-local programs that the Directory refused for a community organization, and uses
-only descriptive skill frontmatter.
+The full plugin lives on `main`. The existing NotFair plugin listing follows
+the root of `claude-directory`. Build this branch from the merged source on
+each release. Never merge it back into main. The MCP connector has its own listing.
+
+## Build the Directory edition
+
+Start from a clean checkout of the release commit. Run the same read-only
+build used in PR checks in a new temporary directory.
+
+```sh
+set -eo pipefail
+export DIRECTORY_OUT="$(mktemp -d)/package"
+sed -n "/^          python3 - <<'PY'$/,/^          PY$/p" .github/workflows/pr-check.yml |
+  sed '1d;$d;s/^          //' | python3 -
+(cd "$DIRECTORY_OUT" && claude plugin validate .claude-plugin/plugin.json &&
+  claude plugin validate .claude-plugin/marketplace.json)
+```
+
+The build uses the manifest, workflow bodies, skill descriptions, safety rules,
+MCP connection, icon, license and shared references. Update
+[the short guides](directory-references.md) alongside their full counterparts.
+Keep the combined non-image files at or below 500 KiB. Never include agent
+instruction files or local programs in the Directory tree.
+
+Publish only the output tree. Use a temporary Git index, record the source SHA
+and push a fast-forward commit after reviewing and validating the archive.
+
+```sh
+git fetch origin claude-directory
+export GIT_INDEX_FILE="$(mktemp -d)/index"
+git --work-tree="$DIRECTORY_OUT" add -f -- .
+tree=$(git write-tree)
+release=$(git commit-tree "$tree" -p origin/claude-directory -m "Build Claude Directory from $(git rev-parse HEAD)")
+unset GIT_INDEX_FILE
+git diff --stat origin/claude-directory "$release"
+```
+
+After verification, run `git push origin "$release:refs/heads/claude-directory"`.
+Confirm the portal shows the same commit. The build itself has no push permission.
 
 ## Package review
 
@@ -16,7 +51,7 @@ only descriptive skill frontmatter.
 - Keep files below 256 KiB, the icon below 2 MiB, and the package below 512 files.
 - Validate `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` with
   `claude plugin validate`. Check the exact committed archive as well as the
-  working tree. A README, license, `.gitignore`, and PNG icon are retained.
+  working tree. A README, license and PNG icon are retained.
 - Exercise relevant declarative eval cases in the intended host. Use only
   authorized test accounts for live reads or approved writes. Record unavailable
   access as a gap rather than a passed end-to-end check.
@@ -34,7 +69,7 @@ or reminder helpers are removed. Update through native host plugin controls.
 ## Directory submission
 
 Preserve repository, repository-root path, organization, contact, and listing
-identity. Track `main`. If the portal locks a previously selected branch during
+identity. Track `claude-directory`. If the portal locks a previously selected branch during
 review, use its supported withdraw/reopen flow for the existing submission.
 Validate the exact new commit and complete the data-handling declarations. Obtain
 explicit developer approval for binding legal acknowledgements before accepting
