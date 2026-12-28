@@ -8,7 +8,7 @@ only descriptive skill frontmatter.
 ## Package review
 
 - Confirm all host plugin manifests and marketplace versions match.
-- Confirm exactly 46 registered skill entry points, unique names, matching
+- Confirm exactly 47 registered skill entry points, unique names, matching
   workflow frontmatter, and contained relative references.
 - Keep only Markdown, UTF-8 text, JSON, YAML, and permitted images. Do not include
   programs, shebang files, NUL bytes, package-manager configuration, links to files

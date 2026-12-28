@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.27] — 2026-12-28
+
+### Added
+
+- Use `/notfair:paid-ads-meridian` to check whether sales and ad data support marketing mix modeling, prepare a column mapping for Google Meridian, or review an existing model’s diagnostics and budget scenarios. The skill does not run Meridian or change budgets.
+
 ## [0.27.26] — 2026-12-12
 
 - Reject retired scripts and templates during package checks. Clarify approval

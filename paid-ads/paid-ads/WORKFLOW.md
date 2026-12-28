@@ -23,6 +23,7 @@ Start with the business outcome, not a platform request. Establish the conversio
 | Audit or operate X, LinkedIn, Reddit, TikTok, or ChatGPT Ads | `/notfair:paid-ads-x`, `/notfair:paid-ads-linkedin`, `/notfair:paid-ads-reddit`, `/notfair:paid-ads-tiktok`, or `/notfair:paid-ads-chatgpt` |
 | Plan a new cross-channel campaign | `/notfair:paid-ads-launch` |
 | Read a weekly/monthly scorecard | `/notfair:paid-ads-review` |
+| Prepare marketing mix modeling (MMM) inputs or interpret Google Meridian estimates | `/notfair:paid-ads-meridian` |
 | Cut waste or reallocate an approved budget | `/notfair:paid-ads-optimize` |
 | Write evidence-backed concepts, copy, or a refresh test | `/notfair:paid-ads-creative` |
 | Plan Amazon Ads | `/notfair:paid-ads-amazon` |
