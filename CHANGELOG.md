@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.30] — 2026-12-28
+
+### Changed
+
+- The Claude Directory edition now puts a concise procedure in each of the 47 skills. It uses current policy checks and account evidence in place of bundled policy and industry tables. Direct marketplace users retain the detailed workflows and references.
+
 ## [0.27.29] — 2026-12-28
 
 ### Changed
