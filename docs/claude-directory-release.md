@@ -18,11 +18,18 @@ sed -n "/^          python3 - <<'PY'$/,/^          PY$/p" .github/workflows/pr-c
   claude plugin validate .claude-plugin/marketplace.json)
 ```
 
-The build uses the manifest, workflow bodies, skill descriptions, safety rules,
-MCP connection, license and shared references. Update
-[the short guides](directory-references.md) alongside their full counterparts.
-Keep the combined non-image files at or below 500 KiB. Never include agent
-instruction files or local programs in the Directory tree.
+The build pairs each canonical skill name and description with its
+[Directory procedure](directory-workflows.md). Maintain both when changing
+a workflow. Check the [operating rules](directory-operations.md) alongside
+safety and connection guidance. Each generated skill contains its procedure
+directly. Test the generated skill files in the archive.
+
+The 488 KiB version passed the 500 KiB file check but exhausted automated
+text review. Our own 80 KiB total budget provides headroom. Claude did not
+specify a text scan threshold. Keep the README free of install commands.
+Omit the advertising policy registries and industry templates from this edition.
+Keep the full version on main. Never include agent instruction files or local
+programs in the Directory tree.
 
 Publish only the output tree. Use a temporary Git index, record the source SHA
 and push a fast-forward commit after reviewing and validating the archive.
