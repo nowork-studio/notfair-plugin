@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.29] — 2026-12-28
+
+### Changed
+
+- Removed the bundled icon from the Claude Directory edition to meet its image policy. All 47 skills remain available. Direct installs retain the icon.
+
 ## [0.27.28] — 2026-12-28
 
 ### Changed
