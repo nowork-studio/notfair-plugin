@@ -1,4 +1,9 @@
-# Claude submission preparation — 0.27.23
+# Claude submission history
+
+For current packaging and release instructions see the [Directory checklist](claude-directory-release.md).
+The notes below describe earlier versions.
+
+## Claude submission preparation — 0.27.23
 
 The full 0.27.18 plugin was refused by Directory policy because the community
 organization was not permitted to ship local programs or unsupported skill

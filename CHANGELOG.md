@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.28] — 2026-12-28
+
+### Changed
+
+- The Claude Directory edition keeps all 47 skills and the same NotFair connection in a smaller package. Selected reference guides are shorter. The full guides remain available in the repository and direct marketplace install.
+
 ## [0.27.27] — 2026-12-28
 
 ### Added

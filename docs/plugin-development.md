@@ -62,7 +62,7 @@ The product is **NotFair**. All user-facing text, documentation, skill descripti
    - `.claude-plugin/marketplace.json` → both `metadata.version` and `plugins[0].version`
    - `.cursor-plugin/plugin.json`, root `plugin.json`, and `gemini-extension.json`
 6. Update `CHANGELOG.md` with a user-facing note.
-7. Verify the committed package, merge the reviewed pull request, then update the existing Directory submission from `main`. Users update through their host's plugin controls.
+7. Verify the committed package, merge the reviewed pull request, then build the Directory edition from merged `main` and update the existing submission on `claude-directory`. Users update through their host's plugin controls.
 
 ## Versioning
 
@@ -74,7 +74,7 @@ Semantic-ish: bump patch for skill additions / fixes, minor for new categories o
 
 ## Declarative package requirement
 
-The repository root is the installed plugin and the Directory submission path.
+The full plugin uses the root of `main`. The Directory uses the root of the generated `claude-directory` branch.
 Keep it free of local programs, shebang files, package-manager configuration,
 unsupported binary files, credential-file readers, automatic hooks, and helper
 installers. Test/build programs are subject to the same package rule as runtime
