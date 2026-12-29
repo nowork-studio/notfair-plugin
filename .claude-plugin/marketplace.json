@@ -4,15 +4,15 @@
     "name": "nowork-studio"
   },
   "metadata": {
-    "description": "The official ads, analytics, SEO, and GEO plugin from NotFair.",
-    "version": "0.27.30"
+    "description": "NotFair for Google Ads, Microsoft Ads, Meta Ads, analytics, SEO and GEO.",
+    "version": "0.27.31"
   },
   "plugins": [
     {
       "name": "notfair",
       "source": "./",
-      "description": "Operate Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads; Google Business Profile, WordPress, and GoHighLevel; analyze Search Console and GA4; and run open-source SEO, GEO, and content workflows.",
-      "version": "0.27.30",
+      "description": "Operate Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads and ChatGPT Ads, Google Business Profile, WordPress and GoHighLevel. Analyze Search Console and GA4 and run open-source SEO, GEO, and content workflows.",
+      "version": "0.27.31",
       "author": {
         "name": "NotFair",
         "url": "https://notfair.co"

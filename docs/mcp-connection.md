@@ -2,7 +2,7 @@
 
 Use one HTTP server named `NotFair` at `https://notfair.co/api/mcp/notfair`.
 The connection is bound to the NotFair workspace selected during OAuth. Connect
-Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads,
+Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads,
 Google Search Console, Google Analytics, Google Business Profile, WordPress, and
 GoHighLevel inside that workspace; do not add an MCP server per platform. ChatGPT
 Ads connects with an Advertiser API key; the other platforms in that list use
