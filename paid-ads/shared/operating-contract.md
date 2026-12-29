@@ -13,7 +13,7 @@ Read this before any paid-media analysis, recommendation, or mutation. For live 
 
 ## Capability boundary
 
-NotFair currently exposes first-party MCP operating surfaces for Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, and ChatGPT Ads (`openai_ads`). Route live work to the platform skill instead of recreating its procedures:
+NotFair currently exposes first-party MCP operating surfaces for Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, and ChatGPT Ads (`openai_ads`). Route live work to the platform skill instead of recreating its procedures:
 
 | Need | Use |
 |---|---|
@@ -21,6 +21,7 @@ NotFair currently exposes first-party MCP operating surfaces for Google Ads, Met
 | Meta account setup, audit, management, or creative briefs | `/notfair:meta-ads-audit`, `/notfair:meta-ads`, or `/notfair:meta-ads-creative` |
 | X Ads account analysis, campaigns, line items, targeting, creative, audiences, or mutations | `/notfair:paid-ads-x` |
 | LinkedIn Ads account analysis, campaign groups, campaigns, creatives, targeting, conversions, leads, or mutations | `/notfair:paid-ads-linkedin` |
+| Microsoft Ads reporting, keywords, bids and budgets | Use `/notfair:paid-ads` with the connected `microsoft_ads` capabilities. |
 | Reddit Ads account analysis, campaigns, ad groups, ads, targeting, audiences, pixels, or mutations | `/notfair:paid-ads-reddit` |
 | TikTok Ads account analysis, delivery entities, targeting, creative, or mutations | `/notfair:paid-ads-tiktok` |
 | ChatGPT Ads account analysis, campaigns, ad groups, ads, targeting, creative, conversions, or mutations | `/notfair:paid-ads-chatgpt` |

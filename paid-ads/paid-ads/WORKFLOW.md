@@ -1,6 +1,6 @@
 ---
 name: paid-ads
-description: Coordinate safe, evidence-based paid-media work across Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, Amazon, and ChatGPT Ads. Use for broad ads questions, multi-channel strategy, budgets, CPA or ROAS, campaign requests, spend, ad performance, or when routing to the right NotFair paid-ads skill.
+description: Coordinate safe, evidence-based paid-media work across Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, Amazon, and ChatGPT Ads. Use for broad ads questions, multi-channel strategy, budgets, CPA or ROAS, campaign requests, spend, ad performance, or when routing to the right NotFair paid-ads skill.
 ---
 
 # Paid Ads
@@ -20,6 +20,7 @@ Start with the business outcome, not a platform request. Establish the conversio
 | Connect accounts, discover access, or capture workspace context | `/notfair:paid-ads-setup` or `/notfair:paid-ads-integrations` |
 | Audit Google or Meta before making changes | `/notfair:google-ads-audit` or `/notfair:meta-ads-audit` |
 | Operate Google or Meta accounts | `/notfair:google-ads` or `/notfair:meta-ads` |
+| Microsoft Ads (Bing Ads) | Use the connected `microsoft_ads` capabilities directly. Confirm the advertiser, currency and dates. Compare spend and conversions before proposing keyword, bid or budget changes. Require approval and verify each change by reading it back. |
 | Audit or operate X, LinkedIn, Reddit, TikTok, or ChatGPT Ads | `/notfair:paid-ads-x`, `/notfair:paid-ads-linkedin`, `/notfair:paid-ads-reddit`, `/notfair:paid-ads-tiktok`, or `/notfair:paid-ads-chatgpt` |
 | Plan a new cross-channel campaign | `/notfair:paid-ads-launch` |
 | Read a weekly/monthly scorecard | `/notfair:paid-ads-review` |

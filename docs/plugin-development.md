@@ -38,7 +38,7 @@ This code ships to real users. Sycophancy and rubber-stamping cost us credibilit
 - Home of the `notfair` plugin — the public artifact customers install.
 - Contains host-agnostic skills under `paid-ads/`, `google-ads/`, `meta-ads/`, `analytics/`, `wordpress/`, `google-business-profile/`, `gohighlevel/`, `seo/`.
 - Registered via `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` (Claude Code), `.codex-plugin/plugin.json` (Codex), and `AGENTS.md` (every host's resolver).
-- Paired with one universal NotFair MCP server for Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads plus Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel (OAuth at notfair.co; ChatGPT Ads uses an Advertiser API key).
+- Paired with one universal NotFair MCP server for Google Ads, Microsoft Ads, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads plus Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel (OAuth at notfair.co; ChatGPT Ads uses an Advertiser API key).
 
 ## This ships to users
 

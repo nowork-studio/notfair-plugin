@@ -6,6 +6,8 @@ in each Directory skill. Keep these procedures in sync with the full workflows.
 
 ## paid-ads
 
+For Microsoft Ads (Bing Ads), confirm the advertiser and reporting period, then compare spend and conversions. Use connected microsoft_ads tools for approved keyword, bid or budget changes and verify the result.
+
 Establish the business decision, conversion, contribution per outcome, target,
 markets, dates, spend limits and tracking confidence. Ask only for missing
 inputs that change the decision. Route access to paid-ads-setup or

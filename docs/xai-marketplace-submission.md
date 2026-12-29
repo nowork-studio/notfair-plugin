@@ -14,7 +14,7 @@ review; it does not establish approval or availability in any host.
 - Square logo with a background plate:
   https://raw.githubusercontent.com/nowork-studio/notfair-plugin/main/assets/notfair-icon.png
 - Description: Open-source SEO, GEO, and marketing workflows with one OAuth
-  MCP connection for Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads,
+  MCP connection for Google Ads, Microsoft Ads, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads,
   GA4, Search Console, Google Business Profile, WordPress, and GoHighLevel.
   Review live performance and prepare changes for user approval.
 

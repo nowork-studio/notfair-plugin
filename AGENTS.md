@@ -57,6 +57,7 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 | Cross-channel copy, creative concepts, fatigue diagnosis, or test briefs | `paid-ads-creative` | `skills/paid-ads-creative/SKILL.md` |
 | X Ads performance, campaigns, line items, targeting, creative, or writes | `paid-ads-x` | `skills/paid-ads-x/SKILL.md` |
 | LinkedIn Ads performance, campaigns, targeting, leads, creative, or writes | `paid-ads-linkedin` | `skills/paid-ads-linkedin/SKILL.md` |
+| Microsoft Ads (Bing Ads) reporting, campaigns, keywords, budgets or bids | `paid-ads` | `skills/paid-ads/SKILL.md` |
 | Reddit Ads performance, campaigns, ad groups, ads, targeting, audiences, or writes | `paid-ads-reddit` | `skills/paid-ads-reddit/SKILL.md` |
 | TikTok Ads performance, campaigns, creative, targeting, or writes | `paid-ads-tiktok` | `skills/paid-ads-tiktok/SKILL.md` |
 | Amazon Ads plan, ACoS review, ASIN targeting, or export-based review | `paid-ads-amazon` | `skills/paid-ads-amazon/SKILL.md` |
@@ -107,7 +108,7 @@ Skills under `skills/` are **host-agnostic**; each entry loads its full workflow
 
 ## External dependencies
 
-- **Universal NotFair MCP** — `https://notfair.co/api/mcp/notfair`, OAuth. The plugin registers this single connection for Google Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads (`openai_ads`), Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel. Read [`docs/mcp-connection.md`](docs/mcp-connection.md) before live work. Use the connected server's current instructions and capability descriptions to select tools and verify workspace/platform access; do not prescribe tool names or call sequences in skills.
+- **Universal NotFair MCP** — `https://notfair.co/api/mcp/notfair`, OAuth. The plugin registers this single connection for Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads (`openai_ads`), Google Search Console, Google Analytics, Google Business Profile, WordPress, and GoHighLevel. Read [`docs/mcp-connection.md`](docs/mcp-connection.md) before live work. Use the connected server's current instructions and capability descriptions to select tools and verify workspace/platform access; do not prescribe tool names or call sequences in skills.
 - **Platform connections** — each live skill still requires its corresponding account or property to be connected inside the selected NotFair workspace. A universal MCP session does not imply that every platform is connected.
 
 Amazon Ads remains a planning/review workflow unless the current session exposes a verified connector. ChatGPT Ads is live after an Advertiser API key is connected in the selected workspace. This plugin contains declarative workflows and a remote OAuth MCP connection; it has no bundled local programs, local CMS credential wizard, or automatic hooks.
