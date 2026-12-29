@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.32] — 2026-12-29
+
+### Changed
+
+- Reproduce the approved Microsoft Ads release in Claude Directory builds. The plugin still uses the same NotFair MCP server and 47 skills.
+
 ## [0.27.31] — 2026-12-29
 
 ### Changed

@@ -473,6 +473,12 @@ jobs:
               connection = (ROOT / "docs/mcp-connection.md").read_text()
               guide, marker, _ = connection.partition("## Upgrade an existing installation")
               assert marker and "## Use the live capability descriptions" in guide
+              # Claude Directory flags web addresses in changed instructions.
+              # Keep the endpoint in the packaged MCP configuration.
+              guide = guide.replace(
+                  "Use one HTTP server named `NotFair` at `https://notfair.co/api/mcp/notfair`.",
+                  "Use the single NotFair HTTP server configured by this plugin.",
+              )
               (dest / "docs/mcp-connection.md").write_text(guide.rstrip() + "\n")
 
               workflows = {}
@@ -499,6 +505,7 @@ jobs:
                   entry = Path(item) / "SKILL.md"
                   front = (ROOT / entry).read_text().split("\n---\n", 1)[0]
                   assert front == canonical[skill], skill
+                  front = front.replace("Schema.org JSON-LD", "JSON-LD structured data")
                   target = dest / entry
                   target.parent.mkdir(parents=True)
                   target.write_text(
@@ -524,6 +531,7 @@ jobs:
                   assert p == dest / "LICENSE" or p.suffix in {".md", ".json"}, p
                   assert p.stat().st_size < 262144 and "\x00" not in p.read_text(), p
                   if p.suffix == ".md":
+                      assert not re.search(r"https?://|schema[.]org", p.read_text(), re.I), p
                       for raw in markdown_targets(p.read_text()):
                           if skip_target(raw):
                               continue
