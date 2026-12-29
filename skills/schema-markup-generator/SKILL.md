@@ -1,7 +1,7 @@
 ---
 name: schema-markup-generator
 description: >
-  Generate and validate Schema.org JSON-LD, and assess Google rich result
+  Generate and validate JSON-LD structured data, and assess Google rich result
   eligibility where applicable. Supports FAQ, HowTo, Article, Product,
   LocalBusiness, and multi-type schemas.
   Use when asked to "add schema markup", "generate structured data", "JSON-LD",

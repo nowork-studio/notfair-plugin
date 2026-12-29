@@ -1,6 +1,6 @@
 # One NotFair MCP connection
 
-Use one HTTP server named `NotFair` at `https://notfair.co/api/mcp/notfair`.
+Use the single NotFair HTTP server configured by this plugin.
 The connection is bound to the NotFair workspace selected during OAuth. Connect
 Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads, ChatGPT Ads,
 Google Search Console, Google Analytics, Google Business Profile, WordPress, and
