@@ -67,7 +67,7 @@ Confirm the portal shows the same commit. The build itself has no push permissio
 
 ## Changed functionality
 
-Connected ads (including ChatGPT Ads), Search Console, GA4, Google Business
+Connected ads (including Microsoft Ads and ChatGPT Ads), Search Console, GA4, Google Business
 Profile, WordPress, and GoHighLevel workflows remain. Amazon Ads stays plan-only.
 Site/page audits, link reviews, and content planning use available connectors,
 public browser/fetch capabilities, or supplied reports. State actual coverage.

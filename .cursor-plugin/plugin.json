@@ -1,8 +1,8 @@
 {
   "name": "notfair",
   "displayName": "NotFair",
-  "version": "0.27.30",
-  "description": "One NotFair OAuth MCP for Google, Meta, X, LinkedIn, Reddit, TikTok, and ChatGPT Ads, GA4, Search Console, Google Business Profile, GoHighLevel, and WordPress, plus open-source SEO, GEO, and content skills.",
+  "version": "0.27.31",
+  "description": "One NotFair OAuth MCP for Google Ads, Microsoft Ads, Meta Ads, X Ads, LinkedIn Ads, Reddit Ads, TikTok Ads and ChatGPT Ads, GA4, Search Console, Google Business Profile, GoHighLevel, and WordPress, plus open-source SEO, GEO, and content skills.",
   "author": {
     "name": "NotFair",
     "email": "tong@notfair.co"
@@ -14,6 +14,8 @@
     "advertising",
     "analytics",
     "google-ads",
+    "microsoft-ads",
+    "bing-ads",
     "meta-ads",
     "x-ads",
     "linkedin-ads",

@@ -1,7 +1,7 @@
 {
   "name": "notfair",
-  "version": "0.27.30",
-  "description": "Operate ads and analytics, and run open-source SEO, GEO, and content workflows with NotFair.",
+  "version": "0.27.31",
+  "description": "Manage Google Ads, Microsoft Ads and Meta Ads, analyze results and run SEO, GEO and content workflows with NotFair.",
   "contextFileName": "AGENTS.md",
   "mcpServers": {
     "NotFair": {

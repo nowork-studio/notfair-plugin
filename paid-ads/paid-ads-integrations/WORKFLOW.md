@@ -26,6 +26,7 @@ Read `../shared/operating-contract.md`. Treat tool discovery as the source of tr
 | Meta Ads | Universal NotFair MCP `meta_ads_` tools; use the Meta shared preamble | Connect/re-authenticate, then use the Meta skills |
 | X Ads | Universal NotFair MCP `x_ads_` tools; resolve `~~x-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-x` |
 | LinkedIn Ads | Universal NotFair MCP `linkedin_ads_` tools; resolve `~~linkedin-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-linkedin` |
+| Microsoft Ads (Bing Ads) | Universal NotFair MCP `microsoft_ads_` tools | [Connect Microsoft Ads](https://notfair.co/manage-ads-accounts/microsoft-ads) and select the advertiser in the active workspace. |
 | Reddit Ads | Universal NotFair MCP `reddit_ads_` tools; resolve `~~reddit-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-reddit` |
 | TikTok Ads | Universal NotFair MCP `tiktok_ads_` tools; resolve `~~tiktok-ads` | Connect/re-authenticate, then use `/notfair:paid-ads-tiktok` |
 | ChatGPT Ads | Universal NotFair MCP `openai_ads_` tools; resolve `~~openai-ads`. Connect with an Advertiser API key | Connect/re-authorize at `/manage-ads-accounts/openai-ads`, then use `/notfair:paid-ads-chatgpt` |

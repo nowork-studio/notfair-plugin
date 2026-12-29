@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.27.31] — 2026-12-29
+
+### Changed
+
+- Added Microsoft Ads (Bing Ads) to plugin listings, setup guidance and the existing paid-ads workflow. Use the same NotFair MCP connection to inspect reports and review campaign changes.
+
 ## [0.27.30] — 2026-12-28
 
 ### Changed
